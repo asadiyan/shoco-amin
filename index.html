@@ -125,6 +125,12 @@
   .card-body{padding:.95rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
   .card-title{display:block;font-size:.96rem;font-weight:700;line-height:1.55}
   .card-meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.65rem}
+  .thumb-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;text-align:center;padding:1rem;background:repeating-linear-gradient(135deg,#f2ebdd,#f2ebdd 10px,#efe6d5 10px,#efe6d5 20px)}
+  .thumb-empty .te-mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,var(--gold-soft),var(--gold) 55%,#8f6b23);color:#fff;font-weight:800;font-size:1rem;box-shadow:inset 0 -3px 6px rgba(0,0,0,.22)}
+  .thumb-empty .te-note{font-size:.72rem;color:#8b7b66;max-width:22ch;line-height:1.6}
+  .dlg-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:3rem 1.5rem;background:repeating-linear-gradient(135deg,#f2ebdd,#f2ebdd 10px,#efe6d5 10px,#efe6d5 20px);min-height:260px;text-align:center}
+  .dlg-empty .te-mark{width:52px;height:52px;font-size:1.2rem}
+  .dlg-empty .te-note{font-size:.82rem;color:#8b7b66;max-width:26ch}
   .pill{font-size:.71rem;padding:.2rem .55rem;border-radius:6px;background:#f4eee2;color:#7a6a55;border:1px solid rgba(42,27,19,.06)}
 
   /* about */
@@ -366,10 +372,12 @@
     var pills = m.fields.map(function (f) {
       return p.spec[f.key] ? '<span class="pill">' + esc(p.spec[f.key]) + '</span>' : '';
     }).join("");
+    var PLACEHOLDER = '<span class="thumb-empty"><span class="te-mark">ش</span>' +
+      '<span class="te-note">تصویر این محصول به‌زودی</span></span>';
     var media = p.img[0]
       ? '<img class="base" src="' + p.img[0] + '" alt="' + esc(p.name) + '" loading="lazy" width="800" height="550">' +
         (p.img[1] ? '<img class="alt" src="' + p.img[1] + '" alt="" aria-hidden="true" loading="lazy" width="800" height="550">' : '')
-      : '';
+      : PLACEHOLDER;
     return '<button class="card" type="button" data-code="' + p.code + '">' +
       '<span class="code-badge">' + p.code + '</span>' +
       '<span class="thumb">' + media + '</span>' +
@@ -431,9 +439,13 @@
     var p = PRODUCTS.filter(function (x) { return x.code === code; })[0];
     if (!p) return;
     var m = MAINS.filter(function (x) { return x.name === p.main; })[0];
-    dlgMedia.innerHTML = p.img.filter(Boolean).map(function (src, i) {
-      return '<img src="' + src + '" alt="' + esc(p.name) + ' — تصویر ' + (i + 1) + '" width="800" height="600">';
-    }).join("");
+    var shots = p.img.filter(Boolean);
+    dlgMedia.innerHTML = shots.length
+      ? shots.map(function (src, i) {
+          return '<img src="' + src + '" alt="' + esc(p.name) + ' — تصویر ' + (i + 1) + '" width="800" height="600">';
+        }).join("")
+      : '<div class="dlg-empty"><span class="te-mark">ش</span><span class="te-note">' +
+        'تصویر این محصول در حال به‌روزرسانی است</span></div>';
     dlgCode.textContent = "کد کالا " + p.code;
     dlgName.textContent = p.name;
     dlgTag.textContent = p.main + " · " + p.cat;

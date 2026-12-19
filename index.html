@@ -222,7 +222,7 @@
           <span class="stage-ring" aria-hidden="true"></span>
           <div class="spotlight">
             <img src="images/web/supermarket/824_1.webp" alt="گز پسته گل محمدی سنتی شوکو امین" width="800" height="450" fetchpriority="high">
-            <span class="spotlight-tag">گز پسته گل محمدی سنتی · ۶۳ تایی</span>
+            <span class="spotlight-tag" id="heroTag"></span>
           </div>
         </div>
       </div>
@@ -331,6 +331,14 @@
         { key: "perCarton", label: "تعداد در کارتن" }
       ] }
   ];
+
+  /* hero caption comes from the data, never hard-coded — see HERO_CODE */
+  var HERO_CODE = 824;
+  var hero = PRODUCTS.filter(function (p) { return p.code === HERO_CODE; })[0];
+  if (hero) {
+    document.getElementById("heroTag").textContent =
+      hero.name + " · " + (hero.spec.perBox || hero.spec.weight || "");
+  }
 
   var byMain = {};
   PRODUCTS.forEach(function (p) {

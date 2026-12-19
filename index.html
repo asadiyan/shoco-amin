@@ -337,7 +337,7 @@
   var hero = PRODUCTS.filter(function (p) { return p.code === HERO_CODE; })[0];
   if (hero) {
     document.getElementById("heroTag").textContent =
-      hero.name + " · " + (hero.spec.perBox || hero.spec.weight || "");
+      hero.name + " " + (hero.spec.perBox || hero.spec.weight || "");
   }
 
   var byMain = {};

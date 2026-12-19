@@ -238,8 +238,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/600_1.webp",
+   "images/web/bulk/600_2.webp"
   ]
  },
  {
@@ -254,8 +254,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/601_1.webp",
+   "images/web/bulk/601_2.webp"
   ]
  },
  {
@@ -270,8 +270,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/602_1.webp",
+   "images/web/bulk/602_2.webp"
   ]
  },
  {
@@ -302,8 +302,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/604_1.webp",
+   "images/web/bulk/604_2.webp"
   ]
  },
  {
@@ -334,8 +334,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/606_1.webp",
+   "images/web/bulk/606_2.webp"
   ]
  },
  {
@@ -350,8 +350,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/607_1.webp",
+   "images/web/bulk/607_2.webp"
   ]
  },
  {
@@ -366,8 +366,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/608_1.webp",
+   "images/web/bulk/608_2.webp"
   ]
  },
  {
@@ -382,8 +382,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/609_1.webp",
+   "images/web/bulk/609_2.webp"
   ]
  },
  {
@@ -398,8 +398,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/610_1.webp",
+   "images/web/bulk/610_2.webp"
   ]
  },
  {
@@ -414,8 +414,8 @@ const PRODUCTS = [
   },
   "exp": "۶ ماه پس از تولید",
   "img": [
-   null,
-   null
+   "images/web/bulk/611_1.webp",
+   "images/web/bulk/611_2.webp"
   ]
  },
  {

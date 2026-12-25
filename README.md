@@ -10,7 +10,6 @@ index.html              markup, styles and behaviour in one file
 data.js                 the 55 products — the one file you edit
 images/src/             the client's photos, as received (110 files)
 images/web/             fitted to the site's frames, two widths per photo (221 files)
-images/social/          og-cover.jpg, 1200x630, for link previews
 tools/build-images.py   images/src -> images/web  (Python + Pillow)
 tools/check-data.mjs    validates data.js against the photo tree
 .htaccess               gzip, caching, no directory listing (Apache/cPanel)
@@ -37,7 +36,6 @@ normalises everything to that shape:
   itself, so nothing is lost
 
 Each product gets `540x720` (cards, dialog) and `270x360` (low-DPI cards, via
-`srcset`). The hero spotlight and the link preview are cut to 4:3 / 1.91:1 from
 product 824.
 
 Adding photos for a new product:
@@ -95,7 +93,6 @@ address.
 When the real domain is live, add all of them in one go — four lines in
 `index.html` (they are in a comment at the top), a `Sitemap:` line in
 `robots.txt`, and a `sitemap.xml` whose `<loc>` is the same URL. Then confirm the
-link preview with any `?url=` debugger before sharing the address.
 
 Photos are 6.5 MB in the 540 px set and 2.1 MB in the 270 px set; `srcset` picks
 one, so a visitor pays 6.5 MB only by scrolling the whole catalogue on a retina

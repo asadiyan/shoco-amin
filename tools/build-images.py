@@ -23,7 +23,6 @@ Output, what the site serves:
     images/web/<line>/<code>_<n>.webp        540 x 720, cards and dialog
     images/web/<line>/<code>_<n>-270.webp    270 x 360, low-DPI cards
     images/web/hero/spotlight.webp           800 x 600, hero (4:3 frame)
-    images/social/og-cover.jpg              1200 x 630, link preview
 
 Input is images/src/ (.webp, .jpg, .jpeg or .png), output is always .webp.
 Re-run after dropping in new photos:
@@ -58,7 +57,6 @@ SOURCE_SUFFIXES = {".webp", ".jpg", ".jpeg", ".png"}
 
 HERO_CODE = "824_1"                    # the photo in the hero spotlight
 HERO_W, HERO_H = 800, 600
-OG_W, OG_H = 1200, 630
 
 
 def energy_map(im):
@@ -179,24 +177,19 @@ def process(path, dry_run, crop_wide=False):
 
 
 def build_extras(dry_run):
-    """Hero spotlight (4:3 frame) and the social preview, both from HERO_CODE."""
+    """Hero spotlight, on the 4:3 frame the hero uses."""
     src = next(iter(sorted(f for f in SRC.glob(f"*/{HERO_CODE}.*")
                            if f.suffix.lower() in SOURCE_SUFFIXES)), None)
     if not src:
-        print(f"no {HERO_CODE} in {SRC}, skipping hero and og")
+        print(f"no {HERO_CODE} in {SRC}, skipping the hero")
         return
     im = Image.open(src).convert("RGB")
     hero, _ = to_frame(im, HERO_W, HERO_H, HERO_W / HERO_H, allow_pad=False)
-    og, _ = to_frame(im, OG_W, OG_H, OG_W / OG_H, allow_pad=False)
     if not dry_run:
         dst = OUT / "hero" / "spotlight.webp"
         dst.parent.mkdir(parents=True, exist_ok=True)
         hero.save(dst, "WEBP", quality=86, method=6)
-        og_path = pathlib.Path("images/social/og-cover.jpg")
-        og_path.parent.mkdir(parents=True, exist_ok=True)
-        og.save(og_path, "JPEG", quality=84, optimize=True, progressive=True)
-    print(f"\nsocial/hero from {src}: spotlight {HERO_W}x{HERO_H}, "
-          f"og {OG_W}x{OG_H} {'(dry run)' if dry_run else 'written'}")
+    print(f"\nhero from {src}: {HERO_W}x{HERO_H} {'(dry run)' if dry_run else 'written'}")
 
 
 def main():

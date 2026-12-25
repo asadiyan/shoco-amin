@@ -1,55 +1,59 @@
-# شوکو امین — Shoco Amin
+# shoco-amin — static site
 
-Static product showcase for **Shoco Amin**, a traditional Iranian confectionery: گز، باسلوق،
-معجون مسقطی، راحت الحلقوم و لوکوم.
+Everything the web root needs: `index.html`, `data.js`, `images/`, `.htaccess`,
+`robots.txt`, `sitemap.xml`. No PHP, no Node, no database on the server.
 
-55 products across three lines — **سوپرمارکتی** (retail), **کادویی** (gift boxes) and
-**فله ای** (bulk weight). It is a catalogue, not a shop: no cart, no checkout, no accounts,
-no backend, no build step.
-
-Persian, right-to-left, offline-capable. Three files' worth of technology.
-
-## Contents
+## What is in here
 
 ```
-index.html          the site — markup, styles and behaviour in one file
-data.js             all 55 products, generated from the client's price lists
-images/web/         110 product photos (2 per product), WebP, 800 px
-  supermarket/      798–826
-  gift/             500–513
-  bulk/             600–611
+index.html              markup, styles and behaviour in one file
+data.js                 the 55 products — the one file you edit
+images/src/             the client's photos, as received (110 files)
+images/web/             fitted to the site's frames, two widths per photo (221 files)
+images/social/          og-cover.jpg, 1200x630, for link previews
+tools/build-images.py   images/src -> images/web  (Python + Pillow)
+tools/check-data.mjs    validates data.js against the photo tree
+.htaccess               gzip, caching, no directory listing (Apache/cPanel)
 ```
-
-No dependencies, no CDN, no fonts fetched from the network — open `index.html` directly from
-disk and it works.
-
-## Features
-
-- **Three sections**, one per product line, each with its own sub-category filter chips
-  (گز / باسلوق / مسقطی / لوکوم / راحت الحلقوم / ساده / دوسرپرس).
-- **Two photos per product** — the second swaps in on hover, both are shown in the detail view.
-- **Per-line specifications.** The three lines genuinely differ, so cards and details show
-  different fields: retail has count-per-box, gift adds weight, bulk shows وزن / نوع بسته‌بندی
-  (باکس or نایلکس).
-- **No prices.** Deliberate — the site is a showcase; pricing is handled by the company.
-- Detail `<dialog>` per product, keyboard accessible, closes on backdrop click or `Esc`.
-- Products and images lazy-load; `prefers-reduced-motion` is respected throughout.
-- Responsive down to small phones, RTL throughout, semantic markup, descriptive alt text on every
-  product photo.
 
 ## Viewing it locally
 
 ```bash
-git clone <this-repo>
-cd <this-repo>
-xdg-open index.html      # or just double-click it
+python3 -m http.server 8000     # or just open index.html from disk
 ```
 
-No server, no `npm install`.
+The page works from `file://` too; nothing is fetched from the network.
+
+## Photos
+
+The client's photos arrive in four shapes (86 at 3:4, 8 at 2:3, 15 at 16:9, 1 at
+4:3). Cards and the dialog use fixed 3:4 frames, so `tools/build-images.py`
+normalises everything to that shape:
+
+- already 3:4 — untouched
+- taller than 3:4 — cropped to 3:4, with the window placed on the busiest part
+  of the frame instead of the exact centre
+- wider than 3:4 — never cropped; the whole photo sits on a blurred fill of
+  itself, so nothing is lost
+
+Each product gets `540x720` (cards, dialog) and `270x360` (low-DPI cards, via
+`srcset`). The hero spotlight and the link preview are cut to 4:3 / 1.91:1 from
+product 824.
+
+Adding photos for a new product:
+
+```bash
+cp new-photos.webp images/src/supermarket/827_{1,2}.webp
+python3 tools/build-images.py --only 827
+node tools/check-data.mjs
+```
+
+`--only 827` rebuilds one product; no flag rebuilds the lot. `--dry-run` reports
+what each crop would keep and writes nothing.
 
 ## Editing products
 
-`data.js` is plain JavaScript — one object per product:
+One object per product in `data.js`:
 
 ```js
 {
@@ -63,30 +67,45 @@ No server, no `npm install`.
 }
 ```
 
-Field meanings per line:
-
-| Line | `spec` keys |
+| Line | `spec` keys a card renders |
 |---|---|
 | سوپرمارکتی | `perBox`, `perCarton` |
 | کادویی | `perBox`, `weight`, `perCarton` |
 | فله ای | `weight`, `pack`, `perCarton` |
 
-Add a product by adding an object; add photos as `{code}_1.webp` and `{code}_2.webp` in the
-matching images folder. `main` must match a section name in `index.html` exactly.
+`cat` becomes one of the filter chips in that section (chips are built from the
+data, so a new category needs no markup). `main` must match a section name in
+`index.html` exactly. There are no prices anywhere: the site is a showcase.
 
-## Deployment
+`node tools/check-data.mjs` catches the mistakes that would break the page — a
+duplicated code, a `main` that matches no section, a spec key the card layout
+does not render, a photo path with no file behind it.
 
-Static files — upload `index.html`, `data.js` and `images/` to any web root (`public_html`
-on a cPanel host). No PHP, no Python, no database, no Node on the server.
+## Deploying
 
-Add an `.htaccess` for gzip + a one-year cache on images if the host allows it; without it the
-site still works, it just re-downloads photos on repeat visits.
+Copy the files to the web root (`public_html`). The `.htaccess` needs
+`mod_deflate` / `mod_expires` / `mod_headers`; if the host has them off the site
+still works, it just re-downloads photos on repeat visits.
 
-Total payload: **~7 MB**.
+There is deliberately **no** canonical, `og:url`, `og:image` or `sitemap.xml` yet:
+each of them needs an absolute URL, and naming a domain the site does not own is
+worse than omitting it. Nothing on the page points at a personal or temporary
+address.
+
+When the real domain is live, add all of them in one go — four lines in
+`index.html` (they are in a comment at the top), a `Sitemap:` line in
+`robots.txt`, and a `sitemap.xml` whose `<loc>` is the same URL. Then confirm the
+link preview with any `?url=` debugger before sharing the address.
+
+Photos are 6.5 MB in the 540 px set and 2.1 MB in the 270 px set; `srcset` picks
+one, so a visitor pays 6.5 MB only by scrolling the whole catalogue on a retina
+screen, 2.1 MB on a 1x screen, and nothing for photos below the fold. Code is
+55 KB. Before the 3:4 pass the whole catalogue was 6.7 MB of photos at every
+screen density.
 
 ## Notes
 
-- Folder names are ASCII on purpose. Persian directory names and spaces get percent-encoded
-  into URLs and are mangled by some FTP clients and file managers.
-- The photos are the client's property. This repository is not licensed for reuse of the
-  branding or imagery.
+- Folder names are ASCII on purpose. Persian directory names and spaces get
+  percent-encoded into URLs and are mangled by some FTP clients.
+- The photos are the client's property. This repository is not licensed for
+  reuse of the branding or imagery.

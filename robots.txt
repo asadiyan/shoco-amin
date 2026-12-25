@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# No Sitemap: line until the site has its own domain — see index.html.

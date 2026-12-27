@@ -22,7 +22,7 @@ Output, what the site serves:
 
     images/web/<line>/<code>_<n>.webp        540 x 720, cards and dialog
     images/web/<line>/<code>_<n>-270.webp    270 x 360, low-DPI cards
-    images/web/hero/spotlight.webp           800 x 600, hero (4:3 frame)
+    images/web/hero/spotlight.webp           720 x 960, hero (3:4 frame)
 
 Input is images/src/ (.webp, .jpg, .jpeg or .png), output is always .webp.
 Re-run after dropping in new photos:
@@ -56,7 +56,7 @@ SCORE_MAX = 128                        # long edge used for the saliency pass
 SOURCE_SUFFIXES = {".webp", ".jpg", ".jpeg", ".png"}
 
 HERO_CODE = "824_1"                    # the photo in the hero spotlight
-HERO_W, HERO_H = 800, 600
+HERO_W, HERO_H = 720, 960
 
 
 def energy_map(im):
@@ -177,7 +177,7 @@ def process(path, dry_run, crop_wide=False):
 
 
 def build_extras(dry_run):
-    """Hero spotlight, on the 4:3 frame the hero uses."""
+    """Hero spotlight, on the same 3:4 frame as the cards."""
     src = next(iter(sorted(f for f in SRC.glob(f"*/{HERO_CODE}.*")
                            if f.suffix.lower() in SOURCE_SUFFIXES)), None)
     if not src:

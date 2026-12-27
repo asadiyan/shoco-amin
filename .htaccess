@@ -4,6 +4,7 @@ DirectoryIndex index.html
 Options -Indexes
 
 AddType image/webp .webp
+AddType font/woff2 .woff2
 
 # gzip text, leave photos alone (WebP is already compressed)
 <IfModule mod_deflate.c>
@@ -18,11 +19,12 @@ AddType image/webp .webp
   ExpiresByType image/webp               "access plus 1 year"
   ExpiresByType image/jpeg               "access plus 1 year"
   ExpiresByType image/svg+xml            "access plus 1 year"
+  ExpiresByType font/woff2               "access plus 1 year"
 </IfModule>
 
 <IfModule mod_headers.c>
   # photos are content-hashed by hand: a new photo means a new filename
-  <FilesMatch "\.(webp|jpe?g)$">
+  <FilesMatch "\.(webp|jpe?g|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   # the page and the product list change whenever the catalogue does

@@ -1,15 +1,17 @@
 # shoco-amin — static site
 
-Everything the web root needs: `index.html`, `data.js`, `images/`, `.htaccess`,
-`robots.txt`, `sitemap.xml`. No PHP, no Node, no database on the server.
+Everything the web root needs: `index.html`, `data.js`, `fonts/`, `images/`,
+`.htaccess`, `robots.txt`. No PHP, no Node, no database on the server, nothing
+fetched from a CDN.
 
 ## What is in here
 
 ```
 index.html              markup, styles and behaviour in one file
+fonts/                  Vazirmatn (variable woff2) + its OFL licence — no CDN
 data.js                 the 55 products — the one file you edit
 images/src/             the client's photos, as received (110 files)
-images/web/             fitted to the site's frames, two widths per photo (221 files)
+images/web/             fitted to the site's frames, two widths per photo + hero
 tools/build-images.py   images/src -> images/web  (Python + Pillow)
 tools/check-data.mjs    validates data.js against the photo tree
 .htaccess               gzip, caching, no directory listing (Apache/cPanel)
@@ -22,6 +24,25 @@ python3 -m http.server 8000     # or just open index.html from disk
 ```
 
 The page works from `file://` too; nothing is fetched from the network.
+
+## Design
+
+- **Type** — Vazirmatn, self-hosted as one variable woff2 (111 KB, weights
+  100-900) with `font-display: swap`. Persian needs a Persian face: the old
+  stack fell through to Tahoma on most machines. No letter-spacing on Persian
+  text — it breaks the joins.
+- **Colour** — espresso `#1a110a`, warm paper `#fbf6ec`, cream `#f3e8d5` for the
+  hero band, saffron `#b8862f` as the single accent. Each line also owns a
+  colour — saffron / rose `#9c4b58` / pistachio `#5c7038` — used on its number,
+  rule and dialog tag, so the three lines are distinguishable at a glance.
+  Small coloured labels use a darker `--accent-ink` so they still clear 4.5:1.
+- **Search** — one field filters all 55 products at once (name, category, code,
+  specs), Persian-aware: `ي/ك` are unified, ZWNJ and tatweel are dropped and
+  Latin digits match Persian ones, so `824` finds code ۸۲۴. A query with no
+  match shows suggestions rather than a blank page.
+- **Shape** — every photo, including the hero, is in the same 3:4 frame.
+- **Motion** — reveal on scroll, hover swaps the second photo in. All of it is
+  disabled under `prefers-reduced-motion`.
 
 ## Photos
 

@@ -6,6 +6,7 @@
 <title>شوکو امین — گز، لوکوم و شیرینی سنتی</title>
 <meta name="description" content="محصولات شوکو امین در سه گروه سوپرمارکتی، کادویی و فله‌ای — گز، باسلوق، معجون مسقطی، راحت الحلقوم و لوکوم.">
 <meta name="theme-color" content="#1a110a">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2333200f'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Tahoma' text-anchor='middle' fill='%23e3c78f'%3E%D8%B4%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
 <!-- No canonical / og:url / og:image yet: every absolute URL would name a domain this
@@ -63,6 +64,9 @@
   ::selection{background:rgba(184,134,47,.26)}
   .ico{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
   .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  /* skip link: hidden until focused, first tab stop on the page */
+  .skip{position:fixed;inset-block-start:.75rem;inset-inline-start:.75rem;z-index:100;padding:.7rem 1.2rem;border-radius:999px;background:var(--cocoa);color:var(--cream);font-weight:700;font-size:.9rem;box-shadow:0 10px 26px rgba(38,22,10,.3);transform:translateY(-300%);transition:transform .2s}
+  .skip:focus-visible{transform:none}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
   @media (min-width:700px){
     html{scrollbar-color:rgba(52,32,15,.3) transparent;scrollbar-width:thin}
@@ -99,7 +103,7 @@
   .nav-links{display:flex;align-items:center;gap:.15rem;font-size:.87rem}
   .nav-links a{display:inline-flex;align-items:center;min-height:40px;padding:.4rem .78rem;border-radius:999px;color:var(--body);transition:background .2s,color .2s}
   .nav-links a:hover{background:rgba(52,32,15,.06);color:var(--ink)}
-  .nav-links a[aria-current="true"]{background:rgba(52,32,15,.09);color:var(--ink);font-weight:700}
+  .nav-links a[aria-current]{background:rgba(52,32,15,.09);color:var(--ink);font-weight:700}
   .nav-cta{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.05rem;border-radius:999px;background:var(--cocoa);color:var(--cream);font-size:.84rem;font-weight:700;transition:transform .2s,background .2s}
   .nav-cta:hover{background:var(--espresso);transform:translateY(-1px)}
   .nav-cta .ico{width:.95em;height:.95em}
@@ -187,7 +191,9 @@
   .search input{flex:1 1 auto;min-width:0;min-height:30px;border:0;background:none;font:inherit;font-size:.9rem;color:var(--ink);outline:none}
   .search input::placeholder{color:#9a8b79}
   .search input::-webkit-search-cancel-button{display:none}
-  .search-clear{display:none;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--muted);transition:background .2s,color .2s}
+  .search-clear{display:none;position:relative;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--muted);transition:background .2s,color .2s}
+  /* invisible hit area: 26px circle, 44px touch target */
+  .search-clear::before{content:"";position:absolute;inset:-9px}
   .search-clear:hover{background:rgba(52,32,15,.07);color:var(--ink)}
   .search.has-value .search-clear{display:grid}
   .bar-count{font-size:.8rem;color:var(--muted);white-space:nowrap}
@@ -222,6 +228,8 @@
   .card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid var(--line);text-align:start;padding:0;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
   @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .card{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+  /* repaints (search, chips) must not replay the entrance animation */
+  .card.instant{animation:none}
   .card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--gold-soft)}
   .thumb{position:relative;aspect-ratio:3/4;overflow:hidden;background:#eee3d1}
   .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -289,7 +297,8 @@
      so it is never behind two tall photos on a phone */
   .dlg-bar{position:sticky;inset-block-start:0;z-index:6;height:0;display:flex;align-items:flex-start;justify-content:flex-end;pointer-events:none}
   .dlg-bar .close{pointer-events:auto;margin:.75rem;box-shadow:0 8px 22px rgba(26,17,10,.22)}
-  .close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(251,246,236,.96);display:grid;place-items:center;color:var(--cocoa);transition:background .2s,transform .2s}
+  .close{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(251,246,236,.96);display:grid;place-items:center;color:var(--cocoa);transition:background .2s,transform .2s}
+  .close::before{content:"";position:absolute;inset:-3px}
   .close:hover{background:#fff;transform:scale(1.06)}
   .dlg-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:3rem 1.5rem;background:repeating-linear-gradient(135deg,#f4ebdb,#f4ebdb 10px,#efe4d1 10px,#efe4d1 20px);min-height:260px;text-align:center}
   .dlg-empty .te-mark{width:52px;height:52px;font-size:1.2rem}
@@ -335,6 +344,8 @@
 </head>
 <body>
 
+<a class="skip" href="#catalogue">پرش به محصولات</a>
+
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
@@ -342,7 +353,7 @@
     <nav class="nav" aria-label="اصلی">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">ش</span>
-        <span>شوکو امین<small>SHOCO AMIN</small></span>
+        <span>شوکو امین<small lang="en">SHOCO AMIN</small></span>
       </a>
       <div class="nav-links" id="navLinks">
         <a href="#super">سوپرمارکتی</a>
@@ -407,7 +418,7 @@
         <div class="search" id="searchBox">
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <label class="sr-only" for="q">جستجو در محصولات</label>
-          <input id="q" type="search" placeholder="جستجو: گز، لوکوم، کد ۸۲۴…" autocomplete="off" spellcheck="false">
+          <input id="q" type="search" placeholder="جستجو: گز، لوکوم، کد ۸۲۴…" autocomplete="off" spellcheck="false" enterkeyhint="search">
           <button class="search-clear" id="qClear" type="button" aria-label="پاک کردن جستجو">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
@@ -416,7 +427,9 @@
       </div>
     </div>
 
-    <div class="no-results" id="noResults" role="status">
+    <!-- barCount already announces the result count; a live region here would
+         read out every suggestion button on each keystroke -->
+    <div class="no-results" id="noResults">
       <h3>چیزی پیدا نشد</h3>
       <p>برای «<b id="noResultsQ"></b>» محصولی نداریم. یکی از این‌ها را امتحان کنید:</p>
       <div class="sugg" id="suggest"></div>
@@ -457,7 +470,7 @@
       <div>
         <a class="brand" href="#top">
           <span class="brand-mark" aria-hidden="true">ش</span>
-          <span>شوکو امین<small>SHOCO AMIN</small></span>
+          <span>شوکو امین<small lang="en">SHOCO AMIN</small></span>
         </a>
         <p style="max-width:32ch;margin:.9rem 0 0">شیرینی سنتی ایرانی، دست‌ساز و تازه.</p>
       </div>
@@ -550,6 +563,7 @@
       .replace(/[\u064A\u0649]/g, "\u06CC")
       .replace(/\u0643/g, "\u06A9")
       .replace(/[\u200B-\u200F\u0640]/g, "")
+      .replace(/[\u0660-\u0669]/g, function (d) { return FA_DIGITS[d.charCodeAt(0) - 0x0660]; })
       .replace(/[0-9]/g, function (d) { return FA_DIGITS[+d]; })
       .replace(/\s+/g, " ")
       .trim()
@@ -600,7 +614,7 @@
     return '<a class="world reveal" href="#' + m.anchor + '" style="--accent:' + m.accent +
       ';--accent-ink:' + m.accentInk + '">' +
       '<img src="' + m.hero + '" alt="' + esc(m.name) + '" loading="lazy" width="540" height="720">' +
-      '<span class="world-index" aria-hidden="true">۰' + fa(i + 1) + '</span>' +
+      '<span class="world-index" aria-hidden="true">' + fa(String(i + 1).padStart(2, "0")) + '</span>' +
       '<span class="world-count">' + fa(n) + ' محصول</span>' +
       '<span class="world-text"><strong>' + esc(m.name) + '</strong><span>' + esc(m.tagline) + '</span></span>' +
       '<span class="world-accent" aria-hidden="true"></span>' +
@@ -620,7 +634,8 @@
         (p.img[1] ? imgTag(p.img[1], "", CARD_SIZES, 'class="alt" aria-hidden="true" loading="lazy"') : '')
       : PLACEHOLDER;
     var delay = Math.min((i || 0) * 40, 360);
-    return '<button class="card" type="button" data-code="' + p.code + '" style="animation-delay:' + delay + 'ms">' +
+    return '<button class="card' + (firstPaint ? '' : ' instant') + '" type="button" data-code="' + p.code + '"' +
+      (firstPaint ? ' style="animation-delay:' + delay + 'ms"' : '') + '>' +
       '<span class="code-badge">' + fa(p.code) + '</span>' +
       '<span class="thumb">' + media + '</span>' +
       '<span class="card-body">' +
@@ -631,7 +646,8 @@
   }
 
   /* ---- state: one category per line + one query for the whole catalogue ---- */
-  var state = { q: "", cat: {} };
+  var state = { q: "", raw: "", cat: {} };
+  var firstPaint = true;
   MAINS.forEach(function (m) { state.cat[m.name] = "*"; });
 
   function visible(m) {
@@ -660,7 +676,7 @@
       ';--accent-ink:' + m.accentInk + '">' +
       '<div class="wrap">' +
         '<div class="sec-head reveal">' +
-          '<div><span class="sec-num">خط ۰' + fa(i + 1) + '</span>' +
+          '<div><span class="sec-num">خط ' + fa(String(i + 1).padStart(2, "0")) + '</span>' +
             '<h2>' + esc(m.name) + '</h2><p>' + esc(m.tagline) + '</p></div>' +
           '<span class="sec-count" data-count>' + fa(all.length) + ' محصول</span>' +
         '</div>' +
@@ -708,12 +724,14 @@
     var total = MAINS.reduce(function (sum, m) { return sum + paintSection(m); }, 0);
     var empty = state.q !== "" && total === 0;
     noResults.classList.toggle("show", empty);
-    if (empty) noResultsQ.textContent = state.q;
+    /* show what the user typed, not the normalised search key */
+    if (empty) noResultsQ.textContent = state.raw;
     if (barCount) {
       barCount.textContent = state.q
-        ? fa(total) + " نتیجه برای «" + state.q + "»"
-        : fa(total) + " محصول در ۳ خط";
+        ? fa(total) + " نتیجه برای «" + state.raw + "»"
+        : fa(total) + " محصول در " + fa(MAINS.length) + " خط";
     }
+    firstPaint = false;
     MAINS.forEach(function (m) {
       var section = document.getElementById(m.anchor);
       if (section) section.hidden = state.q ? visible(m).length === 0 : false;
@@ -745,6 +763,7 @@
   var qTimer = null;
 
   function applyQuery() {
+    state.raw = qInput.value.trim();
     state.q = norm(qInput.value);
     qBox.classList.toggle("has-value", qInput.value.length > 0);
     paintAll();
@@ -805,8 +824,17 @@
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
-  document.getElementById("dlgClose").addEventListener("click", function () { dlg.close(); });
-  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  function closeDetail() {
+    if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+  }
+  document.getElementById("dlgClose").addEventListener("click", closeDetail);
+  /* close on backdrop click only — a click on the dialog's own scrollbar also
+     targets the dialog element and must not close it */
+  dlg.addEventListener("click", function (e) {
+    if (e.target !== dlg) return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDetail();
+  });
 
   /* ---- reveal on scroll ---- */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
@@ -876,7 +904,11 @@
     if (!e.target.closest(".nav")) setMenu(false);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setMenu(false);
+    if (e.key === "Escape") {
+      setMenu(false);
+      /* native showModal() closes on Escape itself; the fallback path needs this */
+      if (dlg.hasAttribute("open") && typeof dlg.showModal !== "function") closeDetail();
+    }
   });
 
   /* ---- highlight the nav item for the section in view ---- */
@@ -890,8 +922,8 @@
         var link = navFor[en.target.id];
         if (!link) return;
         if (en.isIntersecting) {
-          Object.keys(navFor).forEach(function (k) { navFor[k].setAttribute("aria-current", "false"); });
-          link.setAttribute("aria-current", "true");
+          Object.keys(navFor).forEach(function (k) { navFor[k].removeAttribute("aria-current"); });
+          link.setAttribute("aria-current", "location");
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
